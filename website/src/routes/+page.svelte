@@ -373,26 +373,30 @@
 					<a href={dl.releasesIndex} rel="noopener noreferrer">View all releases</a>
 				</p>
 			</div>
-			<div class="download-card">
-				<p class="download-card__platform">iOS</p>
-				<p class="download-card__hint">Latest IPA for iOS.</p>
-				<a class={downloadBtnClass(downloadPlatform === 'ios')} href={dl.ios} rel="noopener noreferrer"
-					>Download for iOS</a
-				>
-				<p class="download-card__alt">
-					<a href={dl.releasesIndex} rel="noopener noreferrer">View all releases</a>
-				</p>
-			</div>
-			<div class="download-card">
-				<p class="download-card__platform">Android</p>
-				<p class="download-card__hint">Latest APK for Android.</p>
-				<a class={downloadBtnClass(downloadPlatform === 'android')} href={dl.android} rel="noopener noreferrer"
-					>Download for Android</a
-				>
-				<p class="download-card__alt">
-					<a href={dl.releasesIndex} rel="noopener noreferrer">View all releases</a>
-				</p>
-			</div>
+			{#if dl.ios}
+				<div class="download-card">
+					<p class="download-card__platform">iOS</p>
+					<p class="download-card__hint">Latest IPA for iOS.</p>
+					<a class={downloadBtnClass(downloadPlatform === 'ios')} href={dl.ios} rel="noopener noreferrer"
+						>Download for iOS</a
+					>
+					<p class="download-card__alt">
+						<a href={dl.releasesIndex} rel="noopener noreferrer">View all releases</a>
+					</p>
+				</div>
+			{/if}
+			{#if dl.android}
+				<div class="download-card">
+					<p class="download-card__platform">Android</p>
+					<p class="download-card__hint">Latest APK for Android.</p>
+					<a class={downloadBtnClass(downloadPlatform === 'android')} href={dl.android} rel="noopener noreferrer"
+						>Download for Android</a
+					>
+					<p class="download-card__alt">
+						<a href={dl.releasesIndex} rel="noopener noreferrer">View all releases</a>
+					</p>
+				</div>
+			{/if}
 		</div>
 	</section>
 
