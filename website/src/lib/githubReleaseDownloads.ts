@@ -19,9 +19,8 @@ export function getReleaseDownloads() {
 
 	const macArmDmg = `BRICK-${version}-arm64.dmg`;
 	const macXDmg = `BRICK-${version}-x64.dmg`;
-	const winNsis = `BRICK Setup ${version}.exe`;
-	const iosIpa = `BRICK-${version}.ipa`;
-	const androidApk = `BRICK-${version}.apk`;
+	// electron-builder names it "BRICK Setup x.y.z.exe"; GitHub stores asset names with dots for spaces.
+	const winNsis = `BRICK.Setup.${version}.exe`;
 
 	return {
 		/** All tagged releases with versioned assets */
@@ -34,10 +33,8 @@ export function getReleaseDownloads() {
 			(import.meta.env.PUBLIC_DOWNLOAD_MAC_X64_URL as string | undefined)?.trim() || asset(macXDmg),
 		win:
 			(import.meta.env.PUBLIC_DOWNLOAD_WIN_URL as string | undefined)?.trim() || asset(winNsis),
-		ios:
-			(import.meta.env.PUBLIC_DOWNLOAD_IOS_URL as string | undefined)?.trim() || asset(iosIpa),
-		android:
-			(import.meta.env.PUBLIC_DOWNLOAD_ANDROID_URL as string | undefined)?.trim() ||
-			asset(androidApk)
+		/** Releases carry no mobile builds, so a mobile card shows only when its URL is set. */
+		ios: (import.meta.env.PUBLIC_DOWNLOAD_IOS_URL as string | undefined)?.trim() || null,
+		android: (import.meta.env.PUBLIC_DOWNLOAD_ANDROID_URL as string | undefined)?.trim() || null
 	};
 }
